@@ -1,0 +1,29 @@
+name: Profile validation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check profile files exist and SVGs parse
+        run: |
+          python3 - <<'PY'
+          import os, xml.etree.ElementTree as ET
+          required = ["README.md", "profile/hero.svg", "profile/terminal.svg",
+                      "profile/stats.svg", "profile/top-langs.svg", "profile/ascii-game.svg"]
+          for f in required:
+              assert os.path.isfile(f), f"missing {f}"
+              if f.endswith(".svg"):
+                  ET.parse(f)
+          print("profile OK:", len(required), "files")
+          PY

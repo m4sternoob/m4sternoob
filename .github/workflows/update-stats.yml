@@ -1,0 +1,27 @@
+name: Statistics workflow
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate profile SVGs from live portfolio stats
+        run: python3 scripts/gen_profile.py
+
+      - name: Commit refreshed cards
+        run: |
+          git config user.name "m4sternoob"
+          git config user.email "m4sternoob@users.noreply.github.com"
+          git add profile/
+          git diff --cached --quiet || git commit -m "chore: refresh profile stats cards"
+          git push

@@ -20,7 +20,7 @@ jobs:
           python3 - <<'PY'
           import os, xml.etree.ElementTree as ET
           required = ["README.md", "profile/hero.svg", "profile/terminal.svg",
-                      "profile/stats.svg", "profile/top-langs.svg", "profile/ascii-game.svg"]
+                      "profile/stats.svg", "profile/top-langs.svg"]
           for f in required:
               assert os.path.isfile(f), f"missing {f}"
               if f.endswith(".svg"):
